@@ -993,7 +993,7 @@ function suVoce(src){if(PF.voci!=='si'||!SU.sbloccato)return null;try{if(SU.voce
 // dopo la voce: il nastro ondeggia e la musica entra; qualche secondo dopo una seconda folata, più forte, con il colpo di vento più deciso
 function dopoVoce(){const cv=document.querySelector('#vista canvas.nastro-vento');
  setTimeout(()=>{if(cv&&cv._folata)cv._folata(1);suMusica();if(cv&&cv._folata)setTimeout(()=>{if(document.body.contains(cv))cv._folata(1.8)},6500)},500)}
-const COPV='evidente-scanner-c'+D.caso+'-copertina';
+const COPV='evidente-scanner-c'+D.caso+'-copertina-v2';      /* v2: la versione di prima la segnava letta anche quando sull'iPhone la voce non partiva */
 function copertinaGiaLetta(){try{return localStorage.getItem(COPV)==='1'}catch(_){return false}}
 function copertinaVoce(hero){const C=D.suoni&&D.suoni.copertina;if(!C||!hero||hero.dataset.voce||PF.voci!=='si'||!SU.sbloccato||copertinaGiaLetta())return false;
  hero.dataset.voce=1;const voce=suVoce(C.voce);if(!voce)return false;
