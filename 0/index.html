@@ -848,7 +848,7 @@ function ltLettere(s){if(s._cx)return s._cx;const n=s.firstChild,L=s.textContent
 function ltX(s,T,tm){const cx=ltLettere(s),C=T[3],r=s.getBoundingClientRect();let k=0;while(k<C.length-1&&C[k+1]<=tm)k++;
  const fine=k<C.length-1?C[k+1]:T[1],f=Math.max(0,Math.min(1,(tm-C[k])/Math.max(.01,fine-C[k]))),c=cx[Math.min(k,cx.length-1)]||[0,r.width];
  return{x:r.left+c[0]+(c[1]-c[0])*f,y:r.top+r.height*.6,k,n:C.length}}
-function ltPasso(P,V,g){if(!V.au){V.au=new Audio(V.src);V.au.preload='auto';
+function ltPasso(P,V,g){if(!V.au||V.au._chi!==V){(LT.voci||[]).forEach(X=>{if(X!==V&&X.au&&X.au._chi===X)X.au=null});V.au=suInnesta(suEl('lett'),V.src);V.au._chi=V;try{V.au.currentTime=0}catch(_){}
   const da=LT.w>0&&V.tempi[LT.w]?V.tempi[LT.w][0]:0;if(da){try{V.au.currentTime=da}catch(_){}V.au.addEventListener('loadedmetadata',()=>{try{V.au.currentTime=da}catch(_){}},{once:true})}}
  const au=V.au,S=(D.suoni&&D.suoni.sincro)||{anticipo:.05,pausa:.28,scivola:.12};
  if(au.paused&&!au.ended){if(SU.mus&&!SU.mus.paused)suVol(SU.mus,0,.4);au.play().catch(()=>{})}
@@ -930,13 +930,28 @@ function nastroVento(cv){const ctx=cv.getContext('2d');let W=0,H=0,via=0,attesa=
 // Tutto con semplici <audio>: funzionano anche quando i file arrivano da un altro dominio (Web Audio lì resta muto).
 // La musica sale e scende piano con il volume; quando parla la voce si abbassa. I browser non lasciano suonare niente
 // prima del primo tocco: al primo tocco sulla copertina parte la voce, e la puntina riscrive titolo e motto insieme a lei.
-const SU={mus:null,voce:null,base:.55,giu:.18,sbloccato:false,fade:0};
+const SU={mus:null,voce:null,base:.55,giu:.18,sbloccato:false,fade:0,el:{},ctx:null};
+/* L'iPHONE (Igor, 3 dicembre: «non sento l'audio»). Su iPhone e iPad: 1) un suono parte solo se il suo lettore è stato avviato
+   durante un tocco vero (il dito che si alza, non quello che si appoggia); 2) il volume dei lettori non si può cambiare.
+   Allora: ogni suono ha il suo lettore fisso (voce, musica, pioggia, vento, lettura, un effetto ciascuno), tutti avviati
+   in silenzio al primo tocco e poi riusati cambiando solo il file; e dove il volume non si muove passa per un controllo
+   del volume di Web Audio (si può, perché su GitHub e sul sito i file stanno nello stesso posto della pagina). */
+const SILENZIO='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+SU.fisso=(()=>{try{const t=new Audio();t.volume=.5;return Math.abs(t.volume-.5)>.01}catch(_){return true}})();      /* true: il volume non si muove (iPhone) */
+function suStesso(src){try{return new URL(src,location.href).origin===location.origin}catch(_){return false}}
+function suEl(n){let a=SU.el[n];if(!a){a=SU.el[n]=new Audio();a.preload='auto';a._v=1;a.setAttribute('playsinline','')}return a}
+function suGet(a){return a._g?a._g.gain.value:a.volume}
+function suSet(a,v){a._v=v;if(a._g)a._g.gain.value=v;else try{a.volume=v}catch(_){}}
+function suInnesta(a,src){a.muted=false;if(a._src!==src){a._src=src;a.src=src}
+ if(!a._g&&SU.fisso&&SU.ctx&&suStesso(src)){try{const s=SU.ctx.createMediaElementSource(a),g=SU.ctx.createGain();g.gain.value=a._v;s.connect(g);g.connect(SU.ctx.destination);a._g=g}catch(_){}}
+ if(SU.ctx&&SU.ctx.state!=='running')SU.ctx.resume().catch(()=>{});return a}
+function suNomi(){return ['voce','mus','lett'].concat(Object.keys((D.suoni&&D.suoni.ambienti)||{}).map(n=>'amb_'+n),Object.keys((D.suoni&&D.suoni.effetti)||{}).map(n=>'fx_'+n))}
 function suPronto(){return SU.sbloccato}
-function suVol(a,v,sec){if(!a)return;clearInterval(a._f);const da=a.volume,t0=performance.now(),d=Math.max(1,sec*1000);
- a._f=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/d);try{a.volume=Math.max(0,Math.min(1,da+(v-da)*f))}catch(_){}if(f>=1){clearInterval(a._f);if(v<=0.001)a.pause()}},40)}
+function suVol(a,v,sec){if(!a)return;clearInterval(a._f);const da=suGet(a),t0=performance.now(),d=Math.max(1,sec*1000);
+ a._f=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/d);suSet(a,Math.max(0,Math.min(1,da+(v-da)*f)));if(f>=1){clearInterval(a._f);if(v<=0.001)a.pause()}},40)}
 function suMusica(){if(!D.suoni||!D.suoni.musica||!SU.sbloccato||(SU.voce&&!SU.voce.paused))return;/* mai sopra la voce */const rotta=(location.hash.slice(1)||'casa').split('=')[0];
  const vuole=PF.musica==='si'&&D.suoni.dove_musica.includes(rotta)&&!document.hidden;
- if(vuole){if(!SU.mus){SU.mus=new Audio(D.suoni.musica);SU.mus.loop=true;SU.mus.volume=0}
+ if(vuole){if(!SU.mus){SU.mus=suInnesta(suEl('mus'),D.suoni.musica);SU.mus.loop=true;suSet(SU.mus,0)}
   if(SU.mus.paused)SU.mus.play().catch(()=>{});suVol(SU.mus,SU.voce&&!SU.voce.paused?SU.giu:SU.base,2.5)}
  else if(SU.mus&&!SU.mus.paused)suVol(SU.mus,0,1.5);
  suAmbienti(vuole)}
@@ -944,11 +959,11 @@ function suMusica(){if(!D.suoni||!D.suoni.musica||!SU.sbloccato||(SU.voce&&!SU.v
 SU.amb={};
 function suAmbienti(si){if(!D.suoni||!D.suoni.ambienti)return;si=si&&PF.effetti==='si';
  Object.entries(D.suoni.ambienti).forEach(([n,src])=>{let a=SU.amb[n];
-  if(si){if(!a){a=SU.amb[n]=new Audio(src);a.loop=true;a.volume=0}if(a.paused)a.play().catch(()=>{});
+  if(si){if(!a){a=SU.amb[n]=suInnesta(suEl('amb_'+n),src);a.loop=true;suSet(a,0)}if(a.paused)a.play().catch(()=>{});
    if(!a._giro){const giro=()=>{if(a.paused){a._giro=0;return}suVol(a,(n==='pioggia'?.22:.16)+Math.random()*(n==='pioggia'?.28:.22),5+Math.random()*5);a._giro=setTimeout(giro,9000+Math.random()*7000)};/* salgono e scendono piano, a caso, ma non spariscono mai */a._giro=setTimeout(giro,200)}}
   else if(a&&!a.paused){clearTimeout(a._giro);a._giro=0;suVol(a,0,1.2)}})}
-function suEffetto(n,vol){if(PF.effetti!=='si'||!D.suoni||!D.suoni.effetti[n]||!SU.sbloccato||(SU.voce&&!SU.voce.paused))return;/* mai sopra la voce */try{const a=new Audio(D.suoni.effetti[n]);a.volume=vol||1;a.play().catch(()=>{})}catch(_){}}
-function suVoce(src){if(PF.voci!=='si'||!SU.sbloccato)return null;try{if(SU.voce)SU.voce.pause();const a=new Audio(src);SU.voce=a;
+function suEffetto(n,vol){if(PF.effetti!=='si'||!D.suoni||!D.suoni.effetti[n]||!SU.sbloccato||(SU.voce&&!SU.voce.paused))return;/* mai sopra la voce */try{const a=suInnesta(suEl('fx_'+n),D.suoni.effetti[n]);suSet(a,vol||1);try{a.currentTime=0}catch(_){}a.play().catch(()=>{})}catch(_){}}
+function suVoce(src){if(PF.voci!=='si'||!SU.sbloccato)return null;try{if(SU.voce)SU.voce.pause();const a=suInnesta(suEl('voce'),src);try{a.currentTime=0}catch(_){}SU.voce=a;
   if(SU.mus&&!SU.mus.paused)suVol(SU.mus,0,.4);a.onended=()=>{SU.voce=null;dopoVoce()};const p=a.play();if(p)p.catch(()=>{SU.voce=null});return a}catch(_){return null}}
 // dopo la voce: il nastro ondeggia e la musica entra; qualche secondo dopo una seconda folata, più forte, con il colpo di vento più deciso
 function dopoVoce(){const cv=document.querySelector('#vista canvas.nastro-vento');
@@ -966,6 +981,10 @@ function copertinaVoce(hero){const C=D.suoni&&D.suoni.copertina;if(!C||!hero||he
  const cv=hero.querySelector('canvas.nastro-vento');if(cv&&cv._dopo)cv._dopo(60000);      // niente folate mentre parla
  const b=hero.querySelector('.ascolta');if(b)b.remove();return true}
 function suSblocca(ev){if(!D.suoni||SU.sbloccato)return;SU.sbloccato=true;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}      /* iPhone: suona anche con il tasto silenzioso */
+ if(SU.fisso&&suStesso('audio/x.mp3')){try{SU.ctx=new (window.AudioContext||window.webkitAudioContext)();SU.ctx.resume().catch(()=>{})}catch(_){}}
+ suNomi().forEach(n=>{const a=suEl(n);if(a._src)return;a._src='~';a.muted=true;a.src=SILENZIO;      /* avviati in silenzio dentro il tocco: poi suonano quando servono */
+  const p=a.play();if(p)p.then(()=>{if(a._src==='~')a.pause()}).catch(()=>{})});
  const hero=document.querySelector('#vista .hero'),suBottone=ev&&ev.target&&ev.target.closest&&ev.target.closest('button,a');
  if(hero&&(!suBottone||suBottone.classList.contains('ascolta'))&&copertinaVoce(hero))return;      // primo tocco sulla copertina: prima la voce, poi nastro e musica
  suMusica()}
@@ -973,7 +992,7 @@ function suSblocca(ev){if(!D.suoni||SU.sbloccato)return;SU.sbloccato=true;
 function finestre(v){v.querySelectorAll('.hero .luce').forEach(l=>{if(l._on)return;l._on=1;let x=.9,mira=.9,ult=0;
  const g=ora=>{if(!document.body.contains(l))return;if(ora-ult>90){ult=ora;if(Math.random()<.18)mira=.72+Math.random()*.28;x+=(mira-x)*.35+(Math.random()-.5)*.025;l.style.opacity=Math.max(.6,Math.min(1,x)).toFixed(3)}requestAnimationFrame(g)};
  if(PF.anim==='si')requestAnimationFrame(g)})}
-['pointerdown','keydown'].forEach(e=>document.addEventListener(e,suSblocca,{passive:true}));
+['pointerup','touchend','click','keydown'].forEach(e=>document.addEventListener(e,suSblocca,{passive:true}));      /* il dito che si alza: è il tocco che iPhone accetta */
 addEventListener('hashchange',()=>{if(SU.voce&&!/^#?(casa)?$/.test(location.hash)){SU.voce.pause();SU.voce=null}ltZitto(true);setTimeout(suMusica,60)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(SU.mus)SU.mus.pause();if(SU.voce)SU.voce.pause();Object.values(SU.amb).forEach(a=>{a.pause();clearTimeout(a._giro);a._giro=0})}else suMusica()});
 window.__suoni=SU;window.__sincro=(D.suoni&&D.suoni.sincro)||{anticipo:.05};
