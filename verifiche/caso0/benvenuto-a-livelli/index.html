@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proposta · il benvenuto a livelli</title>
+<style>
+@font-face{font-family:'Big Shoulders Display';src:url(big-shoulders-display-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'IBM Plex Sans';src:url(ibm-plex-sans-latin-400-normal.woff2) format('woff2');font-weight:400}
+html,body{margin:0;height:100%;background:#0b0d12;color:#e8eef5;font:17px/1.5 'IBM Plex Sans',system-ui,-apple-system,sans-serif;overflow:hidden}
+.scena{position:fixed;inset:0;overflow:hidden}
+.liv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform;transition:opacity .6s}
+.fondo{width:118%;height:118%;object-fit:cover;filter:brightness(.62) saturate(.9)}
+.sotto{width:min(78%,420px);top:38%}
+.sopra{width:min(70%,380px);top:46%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+.testo{position:fixed;left:0;right:0;bottom:0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(11,13,18,.92) 30%)}
+h1{font:800 40px/1 'Big Shoulders Display','Arial Narrow',Impact,sans-serif;letter-spacing:.02em;margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 14px;max-width:34em}
+.nav{display:flex;gap:10px;align-items:center}
+button{font:700 16px 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;border-radius:4px;border:1px solid #38c8ff;background:transparent;color:#38c8ff}
+button.pieno{background:#ffd400;border-color:#ffd400;color:#111}
+.punti{flex:1;display:flex;gap:6px}.punti i{width:8px;height:8px;border-radius:50%;background:#2a3446}.punti i.on{background:#38c8ff}
+.nota{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;font-size:12px;color:#8b98ab;text-align:center}
+</style></head><body>
+<div class="nota">Proposta, non è nella app · inclina il telefono (o muovi il dito)</div>
+<div class="scena" id="scena"></div>
+<div class="testo"><h1 id="t"></h1><p id="x"></p><div class="nav"><div class="punti" id="pp"></div><button id="ind">Indietro</button><button class="pieno" id="av">Avanti</button></div></div>
+<script>
+const D=[{"titolo": "Il libro e lo scanner", "testo": "Il racconto è nel libro. Questa app è uno scanner: te lo ha passato il dottor Pace, il capo della Scientifica, e la commissaria non lo sa.", "strati": {"fondo": "p1_fondo.webp", "sotto": "p1_sotto.webp", "sopra": "p1_sopra.webp"}}, {"titolo": "Trova i cartellini", "testo": "Quando nel racconto troverai un cartellino con un QR code, inquadralo. Lo scanner ti mostrerà quello che la Scientifica ha osservato e verificato. Ma tieni gli occhi aperti: non tutti i QR code li ha messi la Scientifica.", "strati": {"fondo": "p2_fondo.webp", "sotto": "p2_sotto.webp", "sopra": "p2_sopra.webp"}}, {"titolo": "Rispondi, e vai avanti", "testo": "Ogni cartellino apre un'indagine. Se risponderai correttamente, troverai una lettera. Raccogliendo tutte le lettere, formerai la parola che chiuderà il caso.", "strati": {"fondo": "p3_fondo.webp", "sotto": "p3_sotto.webp", "sopra": "p3_sopra.webp"}}];let k=0,tx=0,ty=0,ax=0,ay=0,t0=performance.now();
+const scena=document.getElementById('scena');
+const PROF={fondo:10,sotto:24,sopra:44};
+function mostra(){const p=D[k];scena.innerHTML=['fondo','sotto','sopra'].filter(l=>p.strati[l]).map(l=>`<img class="liv ${l}" data-l="${l}" src="${p.strati[l]}" alt="">`).join('');
+ document.getElementById('t').textContent=p.titolo;document.getElementById('x').textContent=p.testo;
+ document.getElementById('pp').innerHTML=D.map((_,i)=>`<i class="${i==k?'on':''}"></i>`).join('');
+ document.getElementById('ind').style.visibility=k?'visible':'hidden';document.getElementById('av').textContent=k<D.length-1?'Avanti':'Da capo'}
+document.getElementById('av').onclick=()=>{k=(k+1)%D.length;mostra()};document.getElementById('ind').onclick=()=>{k=Math.max(0,k-1);mostra()};
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+function sensori(){addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(e.beta-45)/25))})}
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){addEventListener('click',()=>DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')sensori()}).catch(()=>{}),{once:true})}else sensori();
+const fermo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function giro(ora){const s=(ora-t0)/1000,dx=fermo?0:Math.sin(s*.35)*.25,dy=fermo?0:Math.cos(s*.27)*.18;ax+=((tx+dx)-ax)*.06;ay+=((ty+dy)-ay)*.06;
+ scena.querySelectorAll('.liv').forEach(im=>{const p=PROF[im.dataset.l];im.style.transform=`translate(calc(-50% + ${(-ax*p).toFixed(1)}px),calc(-50% + ${(-ay*p).toFixed(1)}px))`});requestAnimationFrame(giro)}
+mostra();requestAnimationFrame(giro);
+</script></body></html>
