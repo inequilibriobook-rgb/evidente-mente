@@ -1,0 +1,403 @@
+<!doctype html><html lang="it" data-tema="notte"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23070b14%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23ffd400%22/%3E%3C/svg%3E"><title>Evidente.Mente! · i fascicoli</title><style>@font-face{font-family:'Big Shoulders Display';src:url('fonti/big-shoulders-display-latin-800-normal.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Big Shoulders Display';src:url('fonti/big-shoulders-display-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonti/ibm-plex-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonti/ibm-plex-sans-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonti/ibm-plex-sans-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonti/ibm-plex-mono-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Caveat';src:url('fonti/caveat-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+/* ============================================================ LO STILE «LUMINOL» (evidente/grafica.py): non si corregge qui, si corregge là */
+:root{--bg:#070b14;--pan:#0e1524;--pan2:#18233a;--ink:#e9eff8;--mut:#93a3bb;--lin:#2a3a56;--gia:#ffd400;--cia:#38c8ff;--ver:#45e08a;--ros:#ff4450;--vio:#b584ff;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--serif:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--titolo:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--testo:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mano:'Caveat','Bradley Hand',cursive;--su-giallo:#141000;--giallo:#ffd400;--alone:rgba(56,200,255,.55);--nastro:repeating-linear-gradient(135deg,#f4f4f4 0 12px,#e0202b 12px 24px)}
+html[data-tema=giorno]{--bg:#eef1f5;--pan:#ffffff;--pan2:#e1e7ef;--ink:#0e1622;--mut:#526079;--lin:#bcc7d6;--gia:#7a5c00;--cia:#005fae;--ver:#136f45;--ros:#c1121c;--vio:#6337c9;--alone:rgba(0,95,174,.22)}
+html,body{font-family:var(--testo);font-size:calc(17px*var(--car,1));line-height:1.5;overflow-x:clip}
+/* ---- gli sfondi: la griglia millimetrata, le macchie di luminol che respirano, l'impronta che si disegna, la scena del caso sfocata dietro a tutto */
+body{background:linear-gradient(var(--griglia,rgba(120,160,220,.07)) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,var(--griglia,rgba(120,160,220,.07)) 1px,transparent 1px) 0 0/24px 100%,var(--bg);background-attachment:fixed}
+html[data-tema=giorno] body{--griglia:rgba(40,80,140,.10)}
+body:before{content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;background:var(--scena,none) center/cover no-repeat;opacity:.8;will-change:transform;animation:deriva 46s ease-in-out infinite alternate}
+html[data-tema=giorno] body:before{background-image:var(--scena-g,none);opacity:.55}
+body:after{content:"";position:fixed;inset:-20% -30%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(56,200,255,.22),transparent 68%) 12% 22%/34% 30% no-repeat,radial-gradient(closest-side,rgba(56,200,255,.16),transparent 68%) 88% 64%/40% 36% no-repeat,radial-gradient(closest-side,rgba(181,132,255,.12),transparent 68%) 30% 92%/36% 28% no-repeat;will-change:opacity;animation:luminol 9s ease-in-out infinite alternate}
+html[data-tema=giorno] body:after{opacity:.35}
+@keyframes luminol{0%{opacity:.35}45%{opacity:1}70%{opacity:.55}100%{opacity:.9}}
+@keyframes deriva{from{transform:translate(-3%,-2%) scale(1.08)}to{transform:translate(3%,2%) scale(1.14)}}
+#impronta{position:fixed;right:-70px;bottom:-60px;width:min(78vw,430px);z-index:0;pointer-events:none;color:var(--cia);opacity:.16;transform:rotate(-14deg)}
+html[data-tema=giorno] #impronta{opacity:.12}
+#impronta path{stroke-dasharray:100;stroke-dashoffset:100;animation:cresta 5s ease-in-out both}
+#impronta path:nth-child(2n){animation-delay:.5s}#impronta path:nth-child(3n){animation-delay:1.1s}#impronta path:nth-child(5n){animation-delay:1.8s}
+@keyframes cresta{to{stroke-dashoffset:0}}
+#cima,main{position:relative;z-index:1}#cima{position:sticky;z-index:30}      /* la testata (scanner, punti, ingranaggio, nastro) resta sempre sopra a tutto (Igor, 19:17) */
+/* ---- la testata: il mirino che gira, il nome dello scanner, e sotto il nastro che scorre */
+#cima{background:var(--bg);border-bottom:0;padding:10px 14px 15px}
+#cima:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--nastro);background-size:34px 34px;opacity:.95}
+#cima .m{font:800 calc(19px*var(--car,1))/1 var(--titolo);letter-spacing:.09em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+#cima .m .marchio{width:24px;height:24px;color:var(--cia);flex:none;animation:mirino 1.1s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes mirino{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+#cima .p{white-space:nowrap;font:500 calc(14px*var(--car,1))/1 var(--mono);background:var(--giallo);color:var(--su-giallo);border:0;border-radius:3px;padding:7px 10px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+#cima .p b{color:var(--su-giallo);display:inline-block;animation:cifra .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes cifra{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
+#cima .rot{color:var(--mut)}
+/* ---- i titoli */
+h1{font:800 calc(40px*var(--car,1))/.98 var(--titolo);letter-spacing:.01em;text-transform:uppercase;margin:6px 0 6px}
+h2{font:700 calc(21px*var(--car,1))/1.1 var(--titolo);letter-spacing:.06em;text-transform:uppercase;color:var(--cia);margin:30px 0 12px;animation:accende 1.4s ease-out both}
+@keyframes accende{0%{color:var(--mut);text-shadow:none;opacity:.3}45%{color:var(--cia);text-shadow:0 0 18px var(--alone),0 0 4px var(--alone);opacity:1}100%{color:var(--cia);text-shadow:0 0 0 transparent}}
+h3{font:700 calc(24px*var(--car,1))/1.1 var(--titolo);letter-spacing:.03em}
+.r{font:calc(18px*var(--car,1))/1.6 var(--serif)}
+.nota{font:calc(15px*var(--car,1))/1.45 var(--testo);color:var(--mut)}table.conto{width:100%;margin:.8em 0 0;font:calc(15px*var(--car,1)) var(--testo)}table.conto td{padding:3px 0;border-bottom:1px dashed var(--lin)}table.conto .n{text-align:right;font-family:var(--mono)}
+.aggancio{border-left:3px solid #d4a531}.aggancio h3{color:#e9c46a}
+button.oro{background:linear-gradient(160deg,#f6d77a,#c99a2e 55%,#8a6516);color:#1a1204;border:1px solid #f0d27a;box-shadow:0 0 16px -4px rgba(240,200,90,.7);font-weight:700}button.oro:disabled{opacity:.85;cursor:default}
+.nota.avviso{font-size:calc(13px*var(--car,1));border-left:2px solid var(--ros,#c33);padding-left:8px;margin-top:4px}
+/* ---- i pulsanti: il cartellino giallo, la luce del luminol, la lastra */
+button{font:700 calc(18px*var(--car,1))/1.15 var(--titolo);letter-spacing:.07em;text-transform:uppercase;border-radius:4px;border:1px solid var(--lin);background:var(--pan2);position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.2,1.4,.4,1),box-shadow .25s,border-color .25s}
+button:active{transform:translateY(2px) scale(.985)}
+button.pieno{background:var(--giallo);border-color:var(--giallo);color:var(--su-giallo);font-weight:800;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px)}
+button.pieno:before{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:riflesso 5.5s ease-in-out infinite}
+@keyframes riflesso{0%,70%{transform:translateX(0) skewX(-18deg)}92%,100%{transform:translateX(760%) skewX(-18deg)}}
+button.cia{background:color-mix(in srgb,var(--cia) 12%,transparent);border:1.5px solid var(--cia);color:var(--cia);font-weight:800;box-shadow:0 0 16px -2px var(--alone)}
+button.cia:before,.lettore[data-stato=play] button[data-lt=pausa]:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 22px -3px var(--alone);animation:respiro 2.6s ease-in-out infinite}
+html[data-tema=giorno] button.cia{background:var(--cia);color:#fff;box-shadow:0 3px 0 #003f75}
+@keyframes respiro{0%,100%{opacity:.15}50%{opacity:1}}
+/* il play che chiama: due cerchi sottili e luminosi che si allargano piano e svaniscono, uno dopo l'altro (solo spostamento e trasparenza) */
+.lettore[data-stato=attesa] button[data-lt=play]{position:relative;overflow:visible;box-shadow:0 0 20px -4px var(--alone)}
+.lettore[data-stato=attesa] button[data-lt=play]:before,.lettore[data-stato=attesa] button[data-lt=play]:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--cia);box-shadow:0 0 12px var(--alone),inset 0 0 9px var(--alone);opacity:0;pointer-events:none;animation:onde 3.4s cubic-bezier(.25,.6,.3,1) infinite}
+.lettore[data-stato=attesa] button[data-lt=play]:after{animation-delay:1.7s}
+@keyframes onde{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.9);opacity:0}}
+button.cia{transition:opacity .8s ease}button.cia:disabled{opacity:.34}button.cia:disabled:before{animation:none;box-shadow:none}
+.attiva{border-radius:4px;font-size:calc(22px*var(--car,1))}
+.attiva:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--cia);box-shadow:0 0 14px 4px var(--alone);animation:scorre 2.6s ease-in-out infinite}
+@keyframes scorre{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(72px);opacity:0}}
+@keyframes laser{0%{top:-6%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:104%;opacity:0}}
+.goccia{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);pointer-events:none;animation:goccia .6s ease-out forwards}
+@keyframes goccia{to{transform:scale(1);opacity:0}}
+.pers button.on{background:var(--giallo);border-color:var(--giallo);color:var(--su-giallo);font-weight:800;animation:scelto .6s ease-out both}
+html[data-tema=giorno] .pers button.on{color:var(--su-giallo)}
+@keyframes scelto{from{filter:brightness(1.9) saturate(1.4)}to{filter:none}}
+form.riga input,input.largo,textarea{border-radius:4px;background:color-mix(in srgb,var(--pan) 86%,transparent)}
+form.riga input{font:500 calc(20px*var(--car,1)) var(--mono);letter-spacing:.08em}
+form.riga input:focus{outline:2px solid var(--cia);box-shadow:0 0 18px -2px var(--alone)}
+/* sugli Android più diffusi (360 punti di larghezza) il segnaposto «Scrivi la sigla» non stava nel campo: lì il carattere è un po' più piccolo */
+@media (max-width:380px){form.riga input{font-size:calc(17px*var(--car,1));letter-spacing:.04em}}
+/* ---- i riquadri: lastre semitrasparenti sopra lo sfondo, con i quattro angoli del mirino */
+.pan{border-radius:5px;background:color-mix(in srgb,var(--pan) 92%,transparent);border:1px solid var(--lin);padding:18px;position:relative}
+.mir4,.foto,.dis,.hero{--a:var(--cia);background-image:linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a));background-repeat:no-repeat;background-size:22px 2px,2px 22px,22px 2px,2px 22px,22px 2px,2px 22px,22px 2px,2px 22px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
+/* ---- la copertina del caso: la scena, la pioggia, il nastro, il titolo che batte come un timbro */
+.hero{border-radius:0;border:0;padding:7px;overflow:hidden;animation:mirino-in .8s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes mirino-in{from{background-size:0 2px,2px 0,0 2px,2px 0,0 2px,2px 0,0 2px,2px 0;opacity:.4}}
+.hero .scena{position:relative;overflow:hidden;aspect-ratio:16/9}
+@media (min-width:700px){.hero .scena{aspect-ratio:21/9}}
+.hero .quadro{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.hero .zoom{position:relative;animation:avvicina 26s ease-in-out infinite alternate}
+.hero .zoom img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:fill;filter:grayscale(1) contrast(1.1) brightness(.74)}
+.hero .luce{position:absolute;display:block;pointer-events:none;will-change:opacity}
+.hero .luce img{position:relative;width:100%;height:100%;filter:contrast(1.1) brightness(.92)}
+.hero .luce:before{content:"";position:absolute;inset:-40% -55%;background:radial-gradient(closest-side,rgba(255,186,60,.30),rgba(255,160,40,.10) 55%,transparent 78%)}
+/* sul telefono la scena è più alta (4:3): si vede la casa intera, la finestra accesa resta sopra il titolo */
+/* sul telefono il titolo va sotto la foto: la casa si vede intera, con la finestra accesa, e il titolo non la copre */
+@media (max-width:699px){html .hero .tt{position:relative;inset:auto;padding:12px 10px 10px;background:rgba(4,7,12,.96)}}
+@keyframes avvicina{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-1.5%)}}
+.hero:before{content:"";position:absolute;inset:-150px -40px 0 -40px;z-index:1;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 11px,rgba(200,225,245,.13) 11px 12px);background-size:140px 140px;will-change:transform;animation:pioggia .55s linear infinite}
+@keyframes pioggia{to{transform:translate(-24.7px,140px)}}
+.hero canvas.nastro-vento{position:absolute;left:0;top:0;width:100%;height:96px;z-index:2;pointer-events:none}
+.hero .tt{z-index:2;inset:auto 7px 7px 7px;padding:70px 14px 14px;background:linear-gradient(transparent,rgba(4,7,12,.95) 60%)}
+.hero .tt .c,html[data-tema=giorno] .hero .tt .c{color:#141000}
+.hero .c{display:inline-block;font:500 calc(14px*var(--car,1)) var(--mono);letter-spacing:.16em;background:#ffd400;color:#141000;padding:3px 9px;clip-path:polygon(7px 0,100% 0,100% 100%,0 100%,0 7px)}
+.hero .tt h1{font-size:calc(46px*var(--car,1));color:#fff;margin:8px 0 2px;text-shadow:0 2px 0 #000}
+.hero .mo{font:600 calc(26px*var(--car,1))/1.15 var(--mano);color:#8fe0ff;min-height:1.25em;text-shadow:0 0 14px rgba(56,200,255,.5)}
+/* ---- il cartellino dei reperti: giallo, con la sigla, come sulla scena */
+.cart{background:#ffd400;color:#141000;border-radius:0;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);padding:11px 16px 11px 18px;box-shadow:none;border-left:8px solid #141000;animation:cartellino .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.cart:before{display:none}
+@keyframes cartellino{from{opacity:0;transform:translateY(26px) rotate(-2deg)}to{opacity:1;transform:none}}
+.cart .sg{font:800 calc(30px*var(--car,1))/1 var(--titolo);letter-spacing:.04em}
+.cart .et{font:500 calc(11px*var(--car,1)) var(--mono);letter-spacing:.14em;opacity:.75}
+.cart .nm{font:600 calc(17px*var(--car,1))/1.25 var(--testo)}
+.cart .st{font:500 calc(13px*var(--car,1)) var(--mono)}
+.cart.fatto{background:#45e08a} .cart.seg{background:#1a1030;color:#e9dcff;border-left-color:#b584ff;box-shadow:inset 0 0 30px -8px rgba(181,132,255,.8)} .cart.seg .sg{color:#c9a4ff;text-shadow:0 0 12px rgba(181,132,255,.9)}
+/* ---- le immagini: la lastra va a fuoco, passa il laser, sotto c'è il righello */
+.dis{border-radius:0;background-color:color-mix(in srgb,var(--pan) 90%,transparent);border:0;padding:20px 14px 26px;position:relative;overflow:hidden}
+.foto{position:relative;border-radius:0;border:0;padding:6px 6px 20px;background-color:#fff;margin:16px 0;overflow:hidden;--a:#141000}
+.foto img,.dis svg{animation:fuoco 1.1s cubic-bezier(.2,.7,.2,1) both}
+.dis svg{animation:fuoco 1.1s cubic-bezier(.2,.7,.2,1) both,fluttua 4s ease-in-out 1.1s infinite;filter:drop-shadow(0 0 14px rgba(56,200,255,.4))}
+@keyframes fuoco{0%{filter:blur(14px) brightness(1.6);opacity:0;transform:scale(1.06)}55%{filter:blur(0);opacity:1;transform:scale(.995)}75%{filter:blur(2px)}100%{filter:blur(0);transform:none}}
+.dis:after,.foto:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#38c8ff;box-shadow:0 0 16px 5px rgba(56,200,255,.75);animation:laser 1.6s ease-in-out .5s 1 both;pointer-events:none}
+.dis:before,.foto:before{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:10px;color:var(--mut);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 25px);background-size:auto 5px,auto 10px;background-repeat:repeat-x;background-position:0 100%,0 100%;pointer-events:none}
+.foto:before{color:#141000}
+/* ---- chi parla: il tondo batte come un timbro; la battuta va a fuoco */
+.rin .av{border-radius:50%;font:800 calc(22px*var(--car,1))/1 var(--titolo);background:var(--ros);color:#fff;animation:timbro .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes timbro{from{transform:scale(1.4) rotate(-14deg);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+.rin .bal{border-radius:3px 14px 14px 14px;background:color-mix(in srgb,var(--pan) 93%,transparent);border:1px solid var(--lin);border-left:3px solid var(--ros);font:calc(17px*var(--car,1))/1.5 var(--serif);animation:fuoco-t .6s cubic-bezier(.2,.7,.2,1) .12s both}
+.rin .bal b.chi{font:700 calc(15px*var(--car,1)) var(--titolo);letter-spacing:.1em;color:var(--ros);text-transform:uppercase}
+.rin.t .av{background:var(--cia);color:#00131f;box-shadow:0 0 16px -2px var(--alone)} .rin.t .bal{border-left-color:var(--cia)} .rin.t b.chi{color:var(--cia)}
+.fascia{font:500 calc(13px*var(--car,1)) var(--mono);letter-spacing:.1em;color:var(--gia)}
+.dom{font:700 calc(26px*var(--car,1))/1.12 var(--titolo);letter-spacing:.02em}
+.ist{border-left:3px solid var(--cia);font-style:normal}
+summary{font:700 calc(17px*var(--car,1)) var(--titolo);letter-spacing:.06em;text-transform:uppercase}
+/* ---- gli esiti: il timbro del verbale */
+.esito{border-radius:4px;background:color-mix(in srgb,var(--pan) 93%,transparent)}.esito .cod{font:500 calc(15px*var(--car,1)) var(--mono)}
+.esito .bo{font:800 calc(15px*var(--car,1)) var(--titolo);letter-spacing:.12em;border-radius:3px;border:2px solid currentColor;background:transparent!important;padding:2px 9px;animation:timbro .5s cubic-bezier(.2,1.6,.4,1) both}
+.esito.no .bo{color:var(--ros)} .esito.passo .bo{color:var(--cia)}
+.giusto{border:1px solid var(--ver);background:radial-gradient(500px 200px at 50% 0,color-mix(in srgb,var(--ver) 20%,transparent),transparent 70%),color-mix(in srgb,var(--pan) 93%,transparent)}
+.giusto .let,.parola div.si{background:#ffd400;color:#141000;border-radius:3px;font-family:var(--titolo);font-weight:800;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.giusto .let{animation:timbro .6s cubic-bezier(.2,1.6,.4,1) both}
+.parola div{border-radius:3px;font-family:var(--titolo);font-weight:800;border:1px dashed var(--lin)}
+.parola div.si{animation:tessera .7s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes tessera{from{transform:rotateX(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.parola small{font-family:var(--mono)}
+.chip{font:500 calc(13px*var(--car,1)) var(--mono);border-radius:3px}
+.tempo{border-radius:4px;border-color:var(--cia);box-shadow:0 0 18px -4px var(--alone);background:color-mix(in srgb,var(--pan) 93%,transparent)}
+.tempo .n{font:500 calc(32px*var(--car,1)) var(--mono);text-shadow:0 0 12px var(--alone)}
+.tempo .n{white-space:nowrap;flex:none}.tempo>span:not(.n){flex:1;min-width:0}.tempo button{flex:none;width:auto;white-space:nowrap;padding:10px 16px}      /* (4 dicembre) a 390 punti «02:00» andava a capo e «Parti» si scriveva in verticale */
+.tot{font:800 calc(84px*var(--car,1))/.9 var(--titolo);color:var(--gia);animation:cresce .7s cubic-bezier(.2,1.5,.4,1) both;transform-origin:left bottom}
+@keyframes cresce{from{transform:scale(.55);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}} td.n,th.n{font-family:var(--mono)} th{font:700 calc(15px*var(--car,1)) var(--titolo);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+/* ---- lo scanner acceso */
+#scan .mir{border-radius:0;border:0;box-shadow:0 0 0 2000px rgba(3,6,12,.7);--a:#38c8ff;background-image:linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a)),linear-gradient(var(--a),var(--a));background-repeat:no-repeat;background-size:30px 3px,3px 30px,30px 3px,3px 30px,30px 3px,3px 30px,30px 3px,3px 30px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;filter:drop-shadow(0 0 8px rgba(56,200,255,.9));animation:aggancio 1.6s ease-in-out infinite}
+@keyframes aggancio{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(.94)}}
+#scan .mir:after{height:2px;background:#38c8ff;box-shadow:0 0 18px 5px rgba(56,200,255,.85)}
+#scan .tit{font:800 20px var(--titolo);letter-spacing:.14em;color:#fff;text-shadow:0 0 12px rgba(56,200,255,.9)}
+#scan .giu{background:rgba(7,11,20,.94);border-top:5px solid transparent;border-image:repeating-linear-gradient(135deg,#f4f4f4 0 12px,#e0202b 12px 24px) 5}
+#toast{border-radius:4px;font-family:var(--testo);background:var(--giallo);color:var(--su-giallo);font-weight:600}
+.ped{font-family:var(--titolo);font-weight:800;background:#ffd400;color:#141000;border-radius:4px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+/* ---- l'ossatura */
+.benv .gr{font:500 calc(14px*var(--car,1)) var(--mono);letter-spacing:.14em;color:var(--cia);text-shadow:0 0 12px var(--alone)}
+.benv h1{font-size:calc(54px*var(--car,1))}.benv .r{font-size:calc(20px*var(--car,1))}
+.punti3 i{border-radius:0;width:22px;height:5px;background:var(--lin)}.punti3 i.on{background:var(--nastro);background-size:17px 17px}
+.passo .nn{border-radius:3px;background:#ffd400;color:#141000;font:800 calc(22px*var(--car,1)) var(--titolo);clip-path:polygon(7px 0,100% 0,100% 100%,0 100%,0 7px);animation:timbro .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i,0)*70ms)}
+html[data-tema=giorno] .passo .nn{color:#141000}
+.passo b{font:700 calc(22px*var(--car,1)) var(--titolo);letter-spacing:.04em;text-transform:uppercase}
+.imp .et2{font:600 calc(17px*var(--car,1)) var(--testo)}
+.firma{font:600 calc(36px*var(--car,1))/1.1 var(--mano);text-align:right;color:var(--cia);margin:.2em 0 0}
+.elenco a span{display:inline-block;color:var(--cia)}
+/* ---- il livello: i distintivi del commissario battono come timbri, uno dopo l'altro; la stella gira piano */
+.liv{display:flex;align-items:center;gap:10px;margin:12px 0 2px;font:500 calc(13px*var(--car,1)) var(--mono);letter-spacing:.12em;color:var(--mut)}
+.liv .distintivi{height:calc(46px*var(--car,1));width:auto;flex:none;filter:drop-shadow(0 0 8px var(--alone))}
+.liv b{font:700 calc(18px*var(--car,1)) var(--titolo);letter-spacing:.08em;text-transform:uppercase;color:var(--gia)}
+.distintivi .pieno{transform-box:fill-box;transform-origin:center;animation:timbro .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.5s + var(--i,0)*.22s)}
+/* ---- le figure: il portatessere, il taccuino e la matita stanno sospesi sopra lo sfondo e si muovono piano */
+.figura{display:block;margin:6px auto 0;width:min(78%,330px);height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55)) drop-shadow(0 0 22px var(--alone));animation:fuoco 1.1s cubic-bezier(.2,.7,.2,1) both,sospesa 5.5s ease-in-out 1.1s infinite}
+.figura.picc{width:min(46%,190px);margin:0 0 0 auto;float:right;shape-outside:margin-box;margin-left:12px}
+html[data-tema=giorno] .figura{filter:drop-shadow(0 14px 18px rgba(20,40,70,.3))}
+@keyframes sospesa{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+/* ---- di giorno il giallo resta giallo con le scritte scure; il tondo di chi parla resta leggibile (li ha trovati la prova della app) */
+html[data-tema=giorno] button.pieno,html[data-tema=giorno] .pers button.on{color:var(--su-giallo)}
+html[data-tema=giorno] #cima{background:var(--bg)}
+.rin.t .av,html[data-tema=giorno] .rin.t .av{background:#005fae;color:#fff}
+html:not([data-tema=giorno]) .rin.t .av{background:var(--cia);color:#00131f}
+/* ---- la puntina laser: un punto di luce corre lungo ogni lettera e la lascia scritta */
+svg.laser{display:inline-block;height:1em;overflow:visible}
+svg.laser path{fill:currentColor;fill-opacity:0;stroke:var(--cia);stroke-linejoin:round;stroke-linecap:round;stroke-opacity:0;transition:fill-opacity .45s ease-out,stroke-opacity .9s ease-out}
+svg.laser path.ora{stroke-opacity:1;transition:none}
+svg.laser path.fatto{fill-opacity:1;stroke-opacity:0}
+.hero .tt h1 svg.laser{filter:drop-shadow(0 2px 0 #000)}
+.hero .mo svg.laser path{stroke:#8fe0ff}
+.puntina{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;z-index:40;pointer-events:none;background:#fff;box-shadow:0 0 6px 2px #fff,0 0 16px 6px #38c8ff,0 0 34px 12px rgba(56,200,255,.45);will-change:transform}
+html[data-tema=giorno] .puntina{background:#eaf6ff;box-shadow:0 0 5px 2px #fff,0 0 12px 5px #0a84ff,0 0 26px 10px rgba(0,95,174,.4)}
+/* la puntina del lettore: una sottile striscia di luce che finisce in un punto, dietro la lettera che si accende */
+.puntina.scia{width:6px;height:6px;margin:-3px 0 0 -3px;box-shadow:0 0 4px 1px #fff,0 0 10px 3px #38c8ff,0 0 20px 7px rgba(56,200,255,.35)}
+.puntina.scia:before{content:"";position:absolute;right:3px;top:2px;width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(56,200,255,.8))}
+.svanisce{opacity:0;filter:blur(5px);transition:opacity .5s,filter .5s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* ---- il lettore: due tastini tondi (play o pausa, stop); la parola che si sta leggendo si accende di celeste, quelle lette restano scritte */
+.gr-riga{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.gr-riga .gr{flex:1;min-width:0}
+.lettore{display:flex;gap:8px;flex:none;justify-content:flex-end}
+.lettore.fissa{position:sticky;top:calc(64px*var(--car,1));z-index:6;height:44px;margin:0 0 4px}
+.lettore button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid var(--cia);color:var(--cia);background:color-mix(in srgb,var(--pan) 94%,transparent);box-shadow:0 0 14px -5px var(--alone)}
+.lettore button svg{width:20px;height:20px;fill:currentColor;display:block}
+.lettore button:disabled{opacity:.35;border-color:var(--lin);color:var(--mut);box-shadow:none}
+.lw{opacity:0;transition:opacity .2s,color .7s}
+.lw.ora{opacity:1;color:var(--cia)}
+.lw.letta{opacity:1}
+/* ---- l'immagine fa posto al testo: parte grande, sopra lo spazio delle righe ancora da scrivere, e si rimpicciolisce man mano che il testo si scrive */
+.benv .r{position:relative;z-index:2}
+.benv .figura{transform-origin:50% 100%;scale:calc(1.28 - .28*var(--avanza,1));transition:scale .9s linear}
+.benv .figura{max-height:30vh;width:auto;max-width:min(80%,340px)}      /* (4 dicembre, notte) la pagina 2 ha una frase in più: l'immagine non deve spingere i pulsanti fuori dallo schermo */
+/* ---- «Come si gioca» compatto: tutti gli 8 passi in una schermata, il titolo del passo in testa alla riga */
+.h-come{font-size:calc(34px*var(--car,1));margin:0 0 10px}
+.come-lista .passo{gap:11px;margin:0 0 10px;align-items:flex-start}
+.come-lista .passo{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.come-lista.nasconde .passo:not(.vivo){opacity:0;transform:translateY(6px)}
+.nav.attende{opacity:0;transform:translateY(8px);pointer-events:none}
+.nav.arriva{opacity:1;transform:none;transition:opacity 2s ease,transform 2s cubic-bezier(.2,.7,.2,1)}
+html{touch-action:manipulation}
+/* ---- le pagine del gioco, ordinate (programma delle pagine, 3 dicembre sera): blocchi con il loro titolo, uno sotto l'altro */
+.blocco{margin:18px 0 0}.blocco>h3{font:500 calc(12.5px*var(--car,1)) var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cia);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.blocco>h3:after{content:"";flex:1;height:1px;background:var(--lin)}
+.blocco .dom{font-size:calc(21px*var(--car,1));line-height:1.3;margin:6px 0 0}.blocco .form{margin:0 0 4px}.blocco .foto:first-of-type{margin-top:4px}
+.blocco.trovato{border-left:3px solid var(--gia);padding-left:12px}.blocco.trovato>h3{color:var(--gia)}
+.parti{display:flex;align-items:center;gap:8px;margin:10px 0 0;font:500 calc(13px*var(--car,1)) var(--mono);color:var(--mut)}
+.parti i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--lin);border-radius:50%;color:var(--mut)}
+.parti i.on{border-color:var(--cia);color:var(--cia);box-shadow:0 0 12px -3px var(--alone)}.parti i.ok{background:var(--gia);border-color:var(--gia);color:#141000}
+.parti span{margin-left:4px}
+dl.dove{margin:12px 0 0;display:grid;gap:8px}dl.dove div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+dl.dove dt{font:500 calc(12px*var(--car,1)) var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);min-width:108px}dl.dove dd{margin:0;font-size:calc(17px*var(--car,1))}
+.apri-foto{width:100%;margin:10px 0 0;border:1.5px solid var(--cia);color:var(--cia);background:transparent}
+.nota.tocco{margin:8px 0 0;font-size:calc(13px*var(--car,1))}
+/* la foto: una cornice sola, pulita, senza il foglio bianco sotto (Igor, 20:01: «si accavallano») */
+main .foto{padding:0;background:#fff;border:0;border-radius:16px;margin:12px 0 0;overflow:hidden}      /* un cartoncino bianco con gli angoli tondi: il disegno del telefono non mostra più gli spigoli (Igor, 21:08) */main .foto img{display:block;width:100%;height:auto}
+/* l'ingrandimento a tutto schermo */
+#zoom.on{display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+#zoom img{max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:50% 50%;user-select:none;-webkit-user-drag:none;will-change:transform;background:#fff}
+#zoom .zgesto{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;padding:14px 18px;border-radius:16px;background:rgba(7,11,20,.72);color:#fff;font:500 14px var(--mono);text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+#zoom .zgesto.on{opacity:1}#zoom .zgesto.on .d1{animation:dito1 1.4s ease-in-out 3}#zoom .zgesto.on .d2{animation:dito2 1.4s ease-in-out 3}
+@keyframes dito1{0%,100%{transform:translate(8px,-8px)}55%{transform:translate(-8px,8px)}}@keyframes dito2{0%,100%{transform:translate(-8px,8px)}55%{transform:translate(8px,-8px)}}
+img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+main .foto img{animation:fuoco-f 1s cubic-bezier(.2,.7,.2,1) both}@keyframes fuoco-f{0%{filter:blur(12px) brightness(1.5);opacity:0}60%{filter:blur(0);opacity:1}100%{filter:none;opacity:1}}      /* la foto va a fuoco senza allargarsi: non esce mai dal suo cartoncino */
+#zoom .b button{min-width:48px}
+.imp.cur{display:block}.imp.cur .et2{display:flex;align-items:center;gap:10px}.imp.cur .ic{width:22px;height:22px;color:var(--cia);flex:0 0 auto}.imp.cur .et2 span{display:block}
+.imp.cur input[type=range]{width:100%;height:40px;accent-color:var(--cia);margin:2px 0 0}
+/* ---- LA SCHEDA DI REPERTAZIONE (Igor, 3 dicembre, 21:26): un foglio di schedario a righe, intestato, scritto a penna stilografica,
+   con la sigla dell'operatore, la firma del dirigente, il timbro tondo e il timbro «agli atti» */
+.referto{--riga:30px;position:relative;margin:4px 0 0;padding:14px 16px 16px 44px;border-radius:4px;color:#17234f;background-color:#f4efe2;
+ background-image:linear-gradient(90deg,transparent 31px,rgba(200,50,50,.45) 31px,rgba(200,50,50,.45) 32.5px,transparent 32.5px),repeating-linear-gradient(#0000 0 calc(var(--riga) - 1px),rgba(40,80,140,.22) calc(var(--riga) - 1px) var(--riga));
+ background-position:0 0,0 62px;box-shadow:0 12px 26px -10px rgba(0,0,0,.7)}
+.referto .rt{display:grid;gap:1px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #17234f;background:#f4efe2}
+.referto .rt span{font:500 calc(10.5px*var(--car,1)) var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#4a5578}
+.referto .rt b{font:800 calc(22px*var(--car,1))/1.05 var(--titolo);letter-spacing:.04em;text-transform:uppercase;color:#17234f}
+.referto .rt i{font:500 calc(12px*var(--car,1)) var(--mono);font-style:normal;color:#17234f}
+.referto .rr{margin:0}.referto .rr span{display:block;font:500 calc(10px*var(--car,1))/var(--riga) var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#4f5874;height:calc(var(--riga)*.62);overflow:hidden}
+.referto .rr p{margin:0;font:600 calc(23px*var(--car,1))/var(--riga) var(--mano);color:#1b2f8a;letter-spacing:.01em}
+/* la fotografia stampata e messa agli atti (Igor, 21:30): un po' storta, con il bordo bianco, attaccata con due pezzi di scotch, appena vissuta */
+main .referto .foto{margin:14px 2px 12px;padding:7px 7px 10px;background:#fbfaf4;border:0;border-radius:2px;overflow:visible;transform:rotate(-2.3deg);box-shadow:0 8px 16px -6px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08)}
+main .referto .foto img{border-radius:1px;filter:sepia(.1) contrast(.95) brightness(.98);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+main .referto .foto:before,main .referto .foto:after{content:"";position:absolute;z-index:2;width:74px;height:24px;background:linear-gradient(rgba(255,244,190,.62),rgba(240,225,160,.5));box-shadow:0 1px 3px rgba(0,0,0,.25);
+ clip-path:polygon(0 12%,4% 0,10% 10%,16% 0,22% 9%,100% 0,97% 22%,100% 44%,96% 68%,100% 100%,0 100%,3% 60%);animation:none;opacity:1;left:auto;right:auto;top:auto;height:24px}
+main .referto .foto:before{left:-18px;top:-9px;transform:rotate(-34deg)}main .referto .foto:after{right:-20px;bottom:-8px;top:auto;transform:rotate(-31deg)}
+/* LE FOTO DEI REPERTI NELLO SCHEDARIO (Igor, 3 dicembre, 23:08: «fotografia sporca, un po' macchiata, attaccata con lo scotch in uno schedario,
+   con sotto degli altri fogli»). Tre strati: due fogli che spuntano sotto, il foglio a righe, la fotografia inclinata con due pezzi di scotch.
+   Le macchie stanno sopra a tutto, leggere. Niente di animato: solo forme e ombre ferme. */
+main .schedario{position:relative;margin:20px 5px 22px;isolation:isolate}
+main .schedario:before,main .schedario:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;box-shadow:0 5px 10px -5px rgba(0,0,0,.55)}
+main .schedario:before{background:#d9d0b8;transform:rotate(-1.9deg) translate(-3px,4px)}
+main .schedario:after{background:#f3eedd repeating-linear-gradient(transparent 0 23px,rgba(70,100,150,.14) 23px 24px);transform:rotate(1.3deg) translate(4px,2px)}
+main .schedario .foglio{position:relative;padding:20px 14px 18px;border-radius:2px;background:#ebe4cf repeating-linear-gradient(transparent 0 23px,rgba(70,100,150,.17) 23px 24px);box-shadow:0 10px 18px -9px rgba(0,0,0,.65),inset 0 0 0 1px rgba(0,0,0,.06);border-left:3px solid rgba(190,60,50,.35)}
+main .schedario .foglio:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:2px;mix-blend-mode:multiply;
+ background:radial-gradient(circle at 86% 90%,transparent 0 19px,rgba(125,82,30,.24) 20px 22.5px,rgba(125,82,30,.07) 23px 26px,transparent 27px),radial-gradient(ellipse 46% 30% at 10% 14%,rgba(110,80,30,.13),transparent 70%),radial-gradient(ellipse 30% 22% at 74% 8%,rgba(40,40,40,.09),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 104%,rgba(90,70,40,.12),transparent 70%)}
+main .schedario .foto{margin:0;padding:7px 7px 11px;background:#fbfaf4;border:0;border-radius:2px;overflow:visible;transform:rotate(-1.5deg);box-shadow:0 7px 14px -6px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.09)}
+main .schedario:nth-of-type(even) .foto{transform:rotate(1.2deg)}
+main .schedario .foto img{border-radius:1px;filter:sepia(.14) contrast(.95) brightness(.97);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+main .schedario .foto:before,main .schedario .foto:after{content:"";position:absolute;z-index:2;width:72px;height:23px;background:linear-gradient(rgba(255,244,190,.66),rgba(238,222,158,.54));box-shadow:0 1px 3px rgba(0,0,0,.25);
+ clip-path:polygon(0 12%,4% 0,10% 10%,16% 0,22% 9%,100% 0,97% 22%,100% 44%,96% 68%,100% 100%,0 100%,3% 60%);animation:none;opacity:1;left:auto;right:auto;top:auto;bottom:auto}
+main .schedario .foto:before{left:-17px;top:-10px;transform:rotate(-33deg)}main .schedario .foto:after{right:-18px;top:-9px;transform:rotate(29deg)}
+.referto .dis{margin:8px 0;background:#0e1420;border-radius:8px}
+.referto .firme{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:10px;align-items:end;margin-top:12px;padding-right:0;min-height:120px;background:#f4efe2;border-top:1px solid rgba(23,35,79,.3);padding-top:8px}
+.referto .firme span{display:block;font:500 calc(9.5px*var(--car,1))/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4f5874}      /* (agG5, axe) le diciture stampate del verbale: 6,1:1 sulla carta (prima 4,1) */
+.referto .sigla{display:block;width:100%;max-width:150px;height:44px;fill:none;stroke:#1b2f8a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.referto .timbro{position:absolute;right:-10px;bottom:-12px;width:84px;height:84px;transform:rotate(-13deg);opacity:.5;fill:none;stroke:#2a3fa8;stroke-width:1.6;pointer-events:none;mix-blend-mode:multiply}
+.referto .timbro text{font:700 9.2px var(--mono);letter-spacing:.06em;fill:#2a3fa8;stroke:none}.referto .timbro path:last-child{fill:#2a3fa8;stroke:none}
+.referto .agli-atti{position:absolute;left:30%;top:4px;transform:rotate(-6deg);border:2.5px solid #b3261e;color:#b3261e;border-radius:4px;padding:2px 9px;font:800 calc(15px*var(--car,1)) var(--titolo);letter-spacing:.14em;text-transform:uppercase;opacity:.88;mix-blend-mode:multiply;pointer-events:none}
+/* una pagina sopra (scanner, ingrandimento, domanda): la pagina sotto resta ferma */
+html.fermo,html.fermo body{overflow:hidden;overscroll-behavior:none}#scan,#dia{touch-action:none;overscroll-behavior:contain}#scan .giu{touch-action:manipulation}
+#scan .tit{transition:top .2s}#scancambia{display:inline-flex;align-items:center;justify-content:center;gap:6px}#scancambia.acceso{border-color:var(--cia);color:var(--cia);box-shadow:inset 0 0 14px -4px var(--alone)}
+#scanaltri button{font-size:calc(14px*var(--car,1))}
+/* le iconcine della testata: musica ed effetti */
+#cima .ico{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--lin);background:transparent;color:var(--cia);display:grid;place-items:center;position:relative;flex:0 0 auto}
+#cima .ico svg{width:17px;height:17px}#cima .ico.off{color:var(--mut);opacity:.7}
+#cima .ico.off:after{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;background:currentColor;transform:rotate(-45deg)}
+#cima .dx{gap:5px}
+@media (max-width:420px){#cima{padding-left:10px;padding-right:10px}#cima .m{font-size:calc(13px*var(--car,1));letter-spacing:.02em;gap:5px}#cima .dx{gap:4px}#cima .p{padding-left:7px;padding-right:7px}}
+@media (max-width:480px){#cima .m .m2{display:none}}
+#cima .m{min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap}#cima .dx{flex:0 0 auto}#cima .p{font-size:min(calc(14px*var(--car,1)),15px)}
+html,body{overscroll-behavior:none}      /* niente rimbalzo: la pagina non si sposta se non ce n'è bisogno */
+/* ---- iPhone 14 (Igor, 3 dicembre, 19:06): benvenuto e «Come si gioca» stanno in una schermata anche con le barre di Safari (390×664) */
+main:has(.benv),main:has(.come-lista){padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.benv .gr{font-size:calc(12.5px*var(--car,1));letter-spacing:.08em}
+.nav.due{display:flex;gap:10px}.nav.due button{flex:1}.nav.due button:not(.cia){flex:0 0 34%}
+@media (max-height:860px){.benv h1{font-size:calc(42px*var(--car,1));margin:2px 0 6px;line-height:.98}.benv .r{font-size:calc(18px*var(--car,1));line-height:1.42;margin:0 0 4px}
+ .benv .figura{max-height:26vh;width:auto;max-width:min(72%,300px)}.benv .liv{margin:6px 0}.benv .punti3{margin:8px 0}}
+/* gli Android più diffusi: stretti (360) e bassi con le barre di Chrome (660): le righe vanno a capo più spesso, il carattere scende di mezzo punto */
+@media (max-height:700px) and (max-width:372px){main .come-lista .passo [data-leggi]{font-size:calc(13px*var(--car,1));line-height:1.22}main .come-lista .passo b{font-size:calc(14px*var(--car,1))}}
+@media (max-height:700px){main .come-lista .passo{margin-bottom:2px}main .come-lista [data-leggi]{font-size:calc(13.6px*var(--car,1));line-height:1.25}main .h-come{font-size:calc(24px*var(--car,1));margin-bottom:2px}main .come-lista .passo .nn{margin-top:0}}
+.come-lista .passo .nn{flex:0 0 calc(27px*var(--car,1));height:calc(27px*var(--car,1));font-size:calc(16px*var(--car,1));margin-top:1px}
+.come-lista .passo b{display:inline;font-size:calc(17px*var(--car,1));margin-right:4px;color:var(--gia)}
+.come-lista [data-leggi]{font-size:calc(15px*var(--car,1));line-height:1.4}
+.lettore.fissa{margin-bottom:-36px}
+.riga-come{margin:0 0 8px}.riga-come .h-come{margin:0;flex:1;min-width:0}      /* il titolo e il tastino sulla stessa riga, senza toccarsi (iPhone 14, 19:12) */
+.regola{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font:500 calc(12px*var(--car,1)) var(--mono);color:var(--mut)}
+.regola input{flex:1;accent-color:var(--cia);height:44px;min-height:44px}.regola output{min-width:62px;text-align:right;color:var(--cia)}
+@media (max-height:800px){.h-come{font-size:calc(26px*var(--car,1));margin-bottom:4px}.come-lista .passo{margin-bottom:5px;gap:9px}.come-lista [data-leggi]{font-size:calc(14px*var(--car,1));line-height:1.3}.come-lista .passo b{font-size:calc(15px*var(--car,1))}.come-lista .passo .nn{flex-basis:calc(24px*var(--car,1));height:calc(24px*var(--car,1));font-size:calc(14px*var(--car,1))}}
+/* ---- il tastino «Ascolta» sulla copertina: compare solo finché il browser non ha avuto il primo tocco */
+.hero .ascolta{position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;border:1.5px solid #38c8ff;color:#38c8ff;background:rgba(7,11,20,.7);box-shadow:0 0 14px -4px rgba(56,200,255,.7)}
+.hero .ascolta svg{width:20px;height:20px;fill:currentColor}
+.hero .ascolta:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #38c8ff;animation:respiro 2.4s ease-in-out infinite}
+/* ---- i movimenti delle parole */
+main{animation:none}
+.ink{animation:fuoco-t .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*65ms)}
+.ink-w{display:inline-block;animation:timbro-p .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes fuoco-t{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes timbro-p{from{opacity:0;transform:scale(1.22) rotate(-3deg);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* ---- lo scatto: fra una schermata e l'altra passa il lampo della macchina fotografica */
+#macchia{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+#macchia i{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,253,240,.96),rgba(255,222,120,.5) 45%,transparent 78%);opacity:0}      /* il lampo giallo-bianco del flash (Igor, 19:46) */
+#macchia:after{content:"";position:absolute;left:0;right:0;top:-4px;height:3px;background:#fff6d8;box-shadow:0 0 24px 8px rgba(255,226,140,.75);opacity:0}
+#macchia.on i{animation:lampo .45s ease-out both}#macchia.on:after{animation:passata .55s cubic-bezier(.4,0,.2,1) both}
+@keyframes lampo{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+@keyframes passata{0%{top:-4px;opacity:1}100%{top:100%;opacity:0}}
+html[data-anim=no] #macchia,html[data-anim=no] body:after,html[data-anim=no] #impronta,html[data-anim=no] .hero:before{display:none}
+@media (prefers-reduced-motion:reduce){#macchia,body:after,#impronta,.hero:before{display:none}}
+@media (max-width:420px){th{font-size:calc(11.5px*var(--car,1));letter-spacing:0}td,th{padding-left:4px;padding-right:4px}#cima .m{font-size:calc(16px*var(--car,1));letter-spacing:.05em;gap:6px}#cima .m .marchio{width:20px;height:20px}#cima .p{font-size:calc(12.5px*var(--car,1));padding:6px 8px}#cima{padding:9px 10px 14px}#cima .rot{width:38px}}
+@media (max-width:359px){h1{font-size:calc(31px*var(--car,1))}.hero .tt h1{font-size:calc(34px*var(--car,1))}.benv h1{font-size:calc(38px*var(--car,1))}.hero .mo{font-size:calc(21px*var(--car,1))}#cima .m{font-size:calc(13.5px*var(--car,1));letter-spacing:.02em;gap:4px}#cima .m .marchio{width:17px;height:17px}#cima .p{font-size:calc(11px*var(--car,1));padding:5px 6px}#cima{padding:8px 6px 13px}#cima .rot{width:34px}.tot{font-size:calc(64px*var(--car,1))}}
+@media (min-width:700px){h1{font-size:calc(54px*var(--car,1))}.hero .tt h1{font-size:calc(64px*var(--car,1))}.benv h1{font-size:calc(72px*var(--car,1))}}
+/* (6-12-2026, notte) la luce del caso sulla copertina: una sola, diversa per ogni caso */
+.sc-atm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.sc-atm i{position:absolute;display:block}
+.sc-atm-1 i{inset:0;background:#e8f4ff;opacity:0;mix-blend-mode:screen;animation:sc-lampo 11s linear infinite}
+@keyframes sc-lampo{0%,86%,100%{opacity:0}87%{opacity:.55}88%{opacity:.08}89.5%{opacity:.4}91%{opacity:0}}
+.sc-atm-2 i{left:0;right:0;top:-100%;height:200%;opacity:.9;background-image:radial-gradient(circle,#fff 0 2.4px,transparent 3px),radial-gradient(circle,#fff 0 1.8px,transparent 2.4px),radial-gradient(circle,#fff 0 2px,transparent 2.6px);background-size:90px 110px,130px 90px,70px 140px;background-position:10px 0,50px 30px,30px 60px;filter:drop-shadow(0 0 1.5px rgba(5,7,10,.8));animation:sc-neve 12s linear infinite}
+@keyframes sc-neve{to{transform:translateY(50%)}}
+.sc-atm-3 i{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,63,.5),transparent);top:30%;left:-34%;animation:sc-occhio 7s ease-in-out 1 forwards}
+@keyframes sc-occhio{to{transform:translateX(220%) translateY(-40%)}}
+.sc-atm-4 i{width:10px;height:10px;border-radius:50%;background:#3be37a;box-shadow:0 0 18px #3be37a;top:12%;opacity:0;animation:sc-sensore 6s ease-in-out infinite}
+@keyframes sc-sensore{0%,100%{opacity:0}10%,30%{opacity:.9}45%{opacity:0}}
+.sc-atm-5 i{width:9%;height:11%;background:#ffd400;opacity:0;animation:sc-finestra 10s steps(1) infinite}
+@keyframes sc-finestra{0%,49%{opacity:0}50%,100%{opacity:.6}}
+.sc-atm-6 i{width:160%;height:28%;bottom:-4%;left:-60%;background:linear-gradient(90deg,transparent,rgba(238,240,244,.22),transparent);animation:sc-nebbia 14s linear infinite}
+@keyframes sc-nebbia{to{transform:translateX(40%)}}
+.sc-atm-7 i{width:6%;height:3%;background:#38c8ff;opacity:.7;left:100%;animation:sc-rullo 5s linear infinite}
+@keyframes sc-rullo{to{transform:translateX(-1900%)}}
+.sc-atm-8 i{width:200%;height:30%;top:20%;left:-50%;background:linear-gradient(90deg,transparent 30%,rgba(255,210,63,.35) 50%,transparent 70%);animation:sc-faro 8s linear infinite}
+@keyframes sc-faro{0%{transform:translateX(-60%)}50%,100%{transform:translateX(60%)}}
+.sc-atm-9 i{width:5px;height:12px;border-radius:50%;background:rgba(46,230,255,.6);top:10%;left:62%;animation:sc-goccia 7s ease-in infinite}
+@keyframes sc-goccia{0%{transform:translateY(0);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(200px);opacity:0}}
+html[data-anim=no] .sc-atm i{animation:none!important;opacity:.35}html[data-anim=no] .sc-atm-1 i,html[data-anim=no] .sc-atm-3 i{opacity:0}
+@media (prefers-reduced-motion:reduce){.sc-atm i{animation:none!important;opacity:.35}.sc-atm-1 i,.sc-atm-3 i{opacity:0}}
+
+.sf{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.sf-testa{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--lin);font:700 15px var(--mono);letter-spacing:.12em;color:var(--ink)}
+.sf-testa svg{width:26px;height:26px}
+.sf h1{font:800 clamp(40px,11vw,64px)/.95 var(--titolo);letter-spacing:.01em;margin:18px 0 6px;color:var(--ink);text-transform:uppercase}
+.sf .sf-sotto{color:var(--mut);font-size:16px;line-height:1.5;margin:0 0 22px;max-width:34em}
+.sf-fila{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sf-f a{position:relative;display:grid;grid-template-columns:76px 1fr;gap:0;min-height:112px;text-decoration:none;color:var(--ink);background:var(--pan);border:1px solid var(--lin);border-radius:4px 14px 14px 4px;overflow:hidden}
+.sf-f a:focus-visible{outline:3px solid var(--gia);outline-offset:3px}
+.sf-dorso{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--pan2);border-right:1px solid var(--lin)}
+.sf-dorso b{font:800 54px/1 var(--titolo);color:var(--gia)}
+.sf-dorso small{font:600 10px var(--mono);letter-spacing:.2em;color:var(--mut)}
+.sf-corpo{position:relative;padding:12px 14px 12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.sf-copertina{position:absolute;inset:0;opacity:.18;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.1)}
+.sf-corpo>*:not(.sf-copertina):not(.sc-atm){position:relative;z-index:2}
+.sf-tit{font:800 24px/1.02 var(--titolo);text-transform:uppercase;letter-spacing:.01em}
+.sf-motto{font:italic 15px/1.35 var(--testo);color:var(--mut)}
+.sf-stato{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font:600 12px var(--mono);letter-spacing:.06em;color:var(--mut)}
+.sf-lettere{display:flex;gap:3px}.sf-lettere:empty{display:none}.sf-lettere i{width:8px;height:11px;border:1px solid var(--lin);border-radius:2px}
+.sf-f .sc-atm{opacity:.55}
+.sf-lettere i.ok{background:var(--gia);border-color:var(--gia)}
+.sf-f.in-corso a{border-color:var(--cia);box-shadow:0 0 0 1px var(--cia),0 0 24px -8px var(--alone)}
+.sf-f.in-corso .sf-stato{color:var(--cia)}
+.sf-f.chiuso .sf-dorso{background:var(--gia)}.sf-f.chiuso .sf-dorso b,.sf-f.chiuso .sf-dorso small{color:#141000}
+.sf-f.chiuso .sf-stato{color:var(--ver)}
+.sf-f.prossimo .sf-stato::after{content:"· il prossimo";color:var(--gia)}
+.sf-piede{margin-top:26px;color:var(--mut);font-size:13px;line-height:1.5}
+@media (min-width:640px){.sf-f a{grid-template-columns:96px 1fr;min-height:128px}.sf-dorso b{font-size:66px}.sf-tit{font-size:28px}}
+</style></head><body><header class="sf-testa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="marchio" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 14V6a2 2 0 0 1 2-2h8M34 4h8a2 2 0 0 1 2 2v8M44 34v8a2 2 0 0 1-2 2h-8M14 44H6a2 2 0 0 1-2-2v-8"/><circle cx="24" cy="24" r="7"/><path d="M24 11v6M24 31v6M11 24h6M31 24h6" stroke-width="2"/></svg><span>SCANNER · I FASCICOLI</span></header><main class="sf"><h1>Dieci casi</h1><p class="sf-sotto">Ogni fascicolo è un caso del libro. Apri quello che stai leggendo: lo scanner si ricorda a che punto sei, e le lettere trovate della parola cifrata compaiono qui.</p><ol class="sf-fila"><li class="sf-f" data-caso="0"><a href="0/index.html"><span class="sf-dorso"><small>CASO</small><b>0</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('0/img/codex_villa_tel.webp')"></span><span class="sf-tit">L&#x27;orologio fermo</span><span class="sf-motto">Qui impari a osservare.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="1"><a href="1/index.html"><span class="sf-dorso"><small>CASO</small><b>1</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('1/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-1" aria-hidden="true"><i></i></div><span class="sf-tit">Quattro lampi</span><span class="sf-motto">Qui impari a mettere le parole una accanto all&#x27;altra.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="2"><a href="2/index.html"><span class="sf-dorso"><small>CASO</small><b>2</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('2/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-2" aria-hidden="true"><i></i></div><span class="sf-tit">Il cane che taceva</span><span class="sf-motto">Qui impari ad ascoltare quello che non è successo.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="3"><a href="3/index.html"><span class="sf-dorso"><small>CASO</small><b>3</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('3/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-3" aria-hidden="true"><i style=""></i></div><span class="sf-tit">Il fantasma del loggione</span><span class="sf-motto">Qui impari a contare i passi al buio.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="4"><a href="4/index.html"><span class="sf-dorso"><small>CASO</small><b>4</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('4/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-4" aria-hidden="true"><i style="left:10%;animation-delay:0.0s"></i><i style="left:29%;animation-delay:0.8s"></i><i style="left:48%;animation-delay:1.6s"></i></div><span class="sf-tit">La maledizione della sala egizia</span><span class="sf-motto">Qui impari che una porta chiusa racconta solo la fine.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="5"><a href="5/index.html"><span class="sf-dorso"><small>CASO</small><b>5</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('5/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-5" aria-hidden="true"><i style="left:18%;top:22%;animation-delay:-0s"></i><i style="left:70%;top:22%;animation-delay:-3s"></i><i style="left:18%;top:56%;animation-delay:-6s"></i></div><span class="sf-tit">La finestra sul ballatoio</span><span class="sf-motto">Qui impari che il posto del delitto non è quello di adesso.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="6"><a href="6/index.html"><span class="sf-dorso"><small>CASO</small><b>6</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('6/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-6" aria-hidden="true"><i style="animation-delay:-0s;bottom:-4%"></i><i style="animation-delay:-7s;bottom:8%"></i></div><span class="sf-tit">Le orme della Borda</span><span class="sf-motto">Qui impari che un&#x27;orma dice tre cose, non una.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="7"><a href="7/index.html"><span class="sf-dorso"><small>CASO</small><b>7</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('7/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-7" aria-hidden="true"><i style="top:20%;animation-delay:-0.0s"></i><i style="top:31%;animation-delay:-0.9s"></i><i style="top:42%;animation-delay:-1.8s"></i></div><span class="sf-tit">Il pianoforte che suonava da solo</span><span class="sf-motto">Qui impari che una carta dice solo quello che ha scritto sopra.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="8"><a href="8/index.html"><span class="sf-dorso"><small>CASO</small><b>8</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('8/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-8" aria-hidden="true"><i style=""></i></div><span class="sf-tit">La luce del guardiano</span><span class="sf-motto">Qui impari che un corpo racconta dove è stato, anche se l&#x27;hanno spostato.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li><li class="sf-f" data-caso="9"><a href="9/index.html"><span class="sf-dorso"><small>CASO</small><b>9</b></span><span class="sf-corpo"><span class="sf-copertina" style="background-image:url('9/img/e_vuota_tel.webp')"></span><div class="sc-atm sc-atm-9" aria-hidden="true"><i style=""></i></div><span class="sf-tit">La serra numero sette</span><span class="sf-motto">Qui impari che un cane è una strada, e la prova la cerchi tu.</span><span class="sf-stato"><span class="sf-lettere" aria-hidden="true"></span><span class="sf-scritta">Da aprire</span></span></span></a></li></ol><p class="sf-piede">Le partite restano su questo telefono. Il libro viene prima: si apre un fascicolo quando il racconto ti porta al primo cartellino.</p></main><script>window.__CASI=[{"n": 0, "titolo": "L'orologio fermo", "lettere": 10}, {"n": 1, "titolo": "Quattro lampi", "lettere": 10}, {"n": 2, "titolo": "Il cane che taceva", "lettere": 10}, {"n": 3, "titolo": "Il fantasma del loggione", "lettere": 10}, {"n": 4, "titolo": "La maledizione della sala egizia", "lettere": 10}, {"n": 5, "titolo": "La finestra sul ballatoio", "lettere": 10}, {"n": 6, "titolo": "Le orme della Borda", "lettere": 10}, {"n": 7, "titolo": "Il pianoforte che suonava da solo", "lettere": 10}, {"n": 8, "titolo": "La luce del guardiano", "lettere": 10}, {"n": 9, "titolo": "La serra numero sette", "lettere": 10}];
+(function(){
+ var casi=window.__CASI||[];var primo=null;
+ casi.forEach(function(c){var li=document.querySelector('[data-caso="'+c.n+'"]');if(!li)return;var S=null;
+  try{S=JSON.parse(localStorage.getItem('evidente-gioco-scanner-caso'+c.n))}catch(e){}
+  var trovate=0,chiuso=false;
+  if(S&&S.e){Object.keys(S.e).forEach(function(k){if(S.e[k]&&S.e[k].ok)trovate++});chiuso=!!(S.fin&&(S.fin.ok||S.fin.epi))}
+  var stato=li.querySelector('.sf-scritta'),barra=li.querySelector('.sf-lettere');
+  if(trovate||chiuso)for(var i=0;i<c.lettere;i++){var x=document.createElement('i');if(i<trovate)x.className='ok';barra.appendChild(x)}
+  if(chiuso){li.classList.add('chiuso');stato.textContent='Chiuso';}
+  else if(trovate||(S&&S.v&&S.v.length)){li.classList.add('in-corso');stato.textContent='In corso · '+trovate+' su '+c.lettere;}
+  else{stato.textContent='Da aprire';if(primo===null)primo=li}
+  li.querySelector('a').setAttribute('aria-label','Caso '+c.n+', '+c.titolo+'. '+stato.textContent+'.');
+ });
+ if(primo&&!document.querySelector('.sf-f.in-corso'))primo.classList.add('prossimo');
+})();
+</script></body></html>
