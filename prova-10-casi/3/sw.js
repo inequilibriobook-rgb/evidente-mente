@@ -1,5 +1,5 @@
 /* Scanner della Scientifica: la memoria del telefono (scritto dal motore, non a mano) */
-const QUI='|'+self.registration.scope,E='evidente-3-20261208-140944'+QUI,FILE=["index.html", "penna.json", "fonti/big-shoulders-display-latin-700-normal.woff2", "fonti/big-shoulders-display-latin-800-normal.woff2", "fonti/caveat-latin-600-normal.woff2", "fonti/ibm-plex-mono-latin-500-normal.woff2", "fonti/ibm-plex-sans-latin-400-italic.woff2", "fonti/ibm-plex-sans-latin-400-normal.woff2", "fonti/ibm-plex-sans-latin-600-normal.woff2", "img/distintivo.webp", "img/e_nodi.jpg", "img/e_vuota.jpg", "img/e_vuota_tel.webp", "img/sfondo.jpg", "img/sfondo_giorno.jpg", "img/taccuino.webp", "jsqr.min.js"];      /* la memoria porta il nome dell'indirizzo: la demo e la prova non si cancellano a vicenda */
+const QUI='|'+self.registration.scope,E='evidente-3-20261208-141239'+QUI,FILE=["index.html", "penna.json", "fonti/big-shoulders-display-latin-700-normal.woff2", "fonti/big-shoulders-display-latin-800-normal.woff2", "fonti/caveat-latin-600-normal.woff2", "fonti/ibm-plex-mono-latin-500-normal.woff2", "fonti/ibm-plex-sans-latin-400-italic.woff2", "fonti/ibm-plex-sans-latin-400-normal.woff2", "fonti/ibm-plex-sans-latin-600-normal.woff2", "img/distintivo.webp", "img/e_nodi.jpg", "img/e_vuota.jpg", "img/e_vuota_tel.webp", "img/sfondo.jpg", "img/sfondo_giorno.jpg", "img/taccuino.webp", "jsqr.min.js"];      /* la memoria porta il nome dell'indirizzo: la demo e la prova non si cancellano a vicenda */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(kk=>Promise.all(kk.filter(k=>k.indexOf('evidente-3-')===0&&k.slice(-QUI.length)===QUI&&k!==E).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data!=='tutto')return;e.waitUntil((async()=>{const c=await caches.open(E);let n=0;
@@ -7,7 +7,7 @@ self.addEventListener('message',e=>{if(e.data!=='tutto')return;e.waitUntil((asyn
   (await self.clients.matchAll()).forEach(x=>x.postMessage({pronti:n,tutti:FILE.length}))})())});
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;const u=new URL(q.url);if(u.origin!==location.origin)return;
   e.respondWith((async()=>{const c=await caches.open(E),chiave=u.pathname.slice(-1)==='/'?u.pathname+'index.html':u.pathname,pezzo=q.headers.get('range');
-    try{const copia=await c.match(chiave),rete=fetch(q);rete.catch(()=>{});
+    try{const copia=await c.match(chiave),rete=(q.mode==='navigate'||/\.(html|json)$/.test(chiave))?fetch(q.url,{cache:'no-cache'}):fetch(q);rete.catch(()=>{});      /* (8-12) la pagina e i dati chiedono sempre alla rete se sono cambiati: un aggiornamento si vede subito, senza aspettare dieci minuti */
       const r=copia?await Promise.race([rete,new Promise((_,no)=>setTimeout(()=>no(new Error('lenta')),3500))]):await rete;
       if(r&&r.status===200&&!pezzo)c.put(chiave,r.clone()).catch(()=>{});
       return r}
